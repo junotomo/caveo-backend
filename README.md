@@ -28,7 +28,7 @@ Para rodar a aplicação localmente, siga os passos abaixo:
         ```
     - Inicie um container do PostgreSQL:
         ```bash
-        docker run --name postgres-container -e POSTGRES_USER=<usuario> -e POSTGRES_PASSWORD=<senha> -e POSTGRES_DB=<banco> -p 5432:5432 -d postgres:14
+        docker run --name postgres-container -e POSTGRES_USER=<usuario> -e POSTGRES_PASSWORD=<senha> -e POSTGRES_DB=<banco> -p 127.0.0.1:5432:5432 -d postgres:14
         ```
 
 
@@ -37,10 +37,9 @@ Para rodar a aplicação localmente, siga os passos abaixo:
     npm install
     ```
 
-3. Adicione as credenciais do Cognito no arquivo .env:
+3. Copie o arquivo .env.example para .env e preencha os dados do banco e do Cognito (o .env não vai para o git):
     ```bash
-    COGNITO_USER_POOL_ID=<seu_user_pool_id>
-    COGNITO_CLIENT_ID=<seu_client_id>
+    cp .env.example .env
     ```
 
 5. Para iniciar a aplicação em modo de desenvolvimento, execute:
@@ -51,18 +50,16 @@ Para rodar a aplicação localmente, siga os passos abaixo:
 ### Docker
 Para executar a aplicação usando Docker:
 
-1. Adicione variáveis do Cognito no arquivo docker-compose.yml:
-
-   ```
-   environment:
-    COGNITO_USER_POOL_ID: <user_pool_id>
-    COGNITO_CLIENT_ID: <client_id>
-    ```
+1. Copie o arquivo .env.example para .env e preencha os dados do banco e do Cognito. O docker-compose.yml lê as variáveis dele.
 
 2. Execute Docker Compose para construir e iniciar os containers:
     ```
     docker-compose up --build
     ```
+
+## Cargos
+
+O cadastro público (`POST /register`) sempre cria o usuário com o cargo User; cargos maiores (Admin, Moderator) são dados direto no banco.
 
 # Scripts
 - npm run dev: Roda em modo de desenvolvimento.

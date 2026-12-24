@@ -8,11 +8,11 @@ services:
     ports:
       - "3000:3000"
     environment:
-      COGNITO_USER_POOL_ID: <USER_POOL_ID>
-      COGNITO_CLIENT_ID: <CLIENT_ID>
-      POSTGRES_USER: <usuario>
-      POSTGRES_PASSWORD: <senha>
-      POSTGRES_DB: <banco>
+      COGNITO_USER_POOL_ID: ${COGNITO_USER_POOL_ID:?defina no .env}
+      COGNITO_CLIENT_ID: ${COGNITO_CLIENT_ID:?defina no .env}
+      DB_USER: ${DB_USER:?defina no .env}
+      DB_PASS: ${DB_PASS:?defina no .env}
+      DB_NAME: ${DB_NAME:?defina no .env}
       DB_HOST: postgres
       DB_PORT: 5432
     depends_on:
@@ -22,13 +22,13 @@ services:
   postgres:
     image: postgres:14
     environment:
-      POSTGRES_USER: docker
-      POSTGRES_PASSWORD: docker
-      POSTGRES_DB: User
+      POSTGRES_USER: ${DB_USER:?defina no .env}
+      POSTGRES_PASSWORD: ${DB_PASS:?defina no .env}
+      POSTGRES_DB: ${DB_NAME:?defina no .env}
     volumes:
       - postgres-data:/var/lib/postgresql/data
     ports:
-      - "5432:5432"
+      - "127.0.0.1:5432:5432"
 
 volumes:
   postgres-data:

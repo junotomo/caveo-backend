@@ -2,7 +2,7 @@
 import { User } from '../entity/User';
 import { IUserRepository } from "../interfaces/IUserRepository";
 import { RoleType } from '../enums/RoleType';
-import { AppDataSource } from '../config/TypeOrm';
+import { AppDataSource } from '../config/typeorm';
 
 export class UserRepository implements IUserRepository {
 
