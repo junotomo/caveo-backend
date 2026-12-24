@@ -2,7 +2,7 @@ import "reflect-metadata";
 import Koa from 'koa';
 import bodyParser from 'koa-bodyparser';
 import userRouter from "./routes/UserRoute"
-import { AppDataSource } from './config/TypeOrm';
+import { AppDataSource } from './config/typeorm';
 
 const app = new Koa();
 

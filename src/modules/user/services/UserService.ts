@@ -3,15 +3,20 @@ import { RegisterUserRequestBody } from "../../../entity/RegisterUserRequestBody
 import { CognitoAuthService } from '../../../services/CognitoAuthService';
 import { IUserService } from "../../../interfaces/IUserService";
 import { IUserRepository } from "../../../interfaces/IUserRepository";
-import { EnumHelper } from "../../../helpers/EnumHelper";
+import { RoleType } from "../../../enums/RoleType";
+
+export class UserAlreadyExistsError extends Error {
+    constructor() {
+        super("User email already exists!");
+        this.name = "UserAlreadyExistsError";
+    }
+}
 
 export class UserService implements IUserService{
     private readonly cognitoAuthService: CognitoAuthService;
-    private readonly enumHelper: EnumHelper;
 
     constructor(private readonly userRepository: IUserRepository) {
         this.cognitoAuthService = new CognitoAuthService();
-        this.enumHelper = new EnumHelper();
     };
 
     async loginAsync(user: LoginUserRequestBody): Promise<string> {
@@ -25,9 +30,8 @@ export class UserService implements IUserService{
 
         const session = await this.cognitoAuthService.createUser(user.name, user.email, user.password);
 
-        const userRole = this.enumHelper.toRoleType(user.role);
-
-        await this.userRepository.createUserAsync(user.name, user.email, userRole);
+        // o cadastro público nunca escolhe o cargo
+        await this.userRepository.createUserAsync(user.name, user.email, RoleType.User);
 
         return session.user.username;
     };
@@ -36,6 +40,6 @@ export class UserService implements IUserService{
         const user = await this.userRepository.findUserByEmailAsync(email);
 
         if (user)
-            throw new Error("User email already exists!");
+            throw new UserAlreadyExistsError();
     }
 }

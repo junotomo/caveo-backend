@@ -1,5 +1,4 @@
 import * as Yup from 'yup';
-import { RoleType } from '../enums/RoleType';
 
 export class UserValidator {
     public createUserValidator() {
@@ -12,9 +11,6 @@ export class UserValidator {
                 .matches(/[A-Z]/, 'Password must contain at least one uppercase letter')
                 .matches(/\d/, 'Password must contain at least one number')
                 .matches(/[!@#$%^&*(),.?":{}|<>]/, 'Password must contain at least one special character'),
-            role: Yup.mixed()
-                .oneOf(Object.values(RoleType), 'Role must be a valid role type')
-                .required('Role is required'),
         });
     };
     
